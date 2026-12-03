@@ -1,22 +1,13 @@
+import axios from "axios";
 import { useEffect, useState } from "react"
 
 export default function Home(){
     const [despesas, setDespesas] = useState([]);
 
     async function getDespesa(){
-        fetch("https://6b116a761d9340df4e96de2d.mockapi.io/despesa")
-            .then(res => {
-                if(!res.ok){
-                    throw new Error("error")
-                }
-                return res.json()
-            })
-            .then(data => {
-                setDespesas(data)
-            })
-            .catch(error => {
-                console.log(error)
-            })
+        axios.get('https://6b116a761d9340df4e96de2d.mockapi.io/despesa')
+            .then( res => setDespesas(res.data) )
+            .catch( err => console.log(err) );
     }
 
     useEffect(() => {
