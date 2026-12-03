@@ -19,7 +19,7 @@ export default function CreateDespesaForm(){
         axios.post('https://6b116a761d9340df4e96de2d.mockapi.io/despesa', despesa)
         .then(() => navigate("/"))
         .catch(err => console.log(err))
-    }, [despesa])
+    }, [despesa, navigate])
     
     async function createDespesa(){
         setDespesa({
