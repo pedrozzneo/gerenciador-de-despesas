@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 export default function Home(){
     const [despesas, setDespesas] = useState([]);
@@ -13,13 +13,16 @@ export default function Home(){
             })
             .then(data => {
                 setDespesas(data)
-                console.log(despesas)
             })
             .catch(error => {
                 console.log(error)
             })
     }
-    
+
+    useEffect(() => {
+        getDespesa();
+    }, [])
+
     return(
         <div>
             <div id="despesas">
@@ -33,7 +36,6 @@ export default function Home(){
                             </div>
                 })}
             </div>
-            <button onClick={getDespesa}>clickme</button>
         </div>
     )
 }
