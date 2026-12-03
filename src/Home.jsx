@@ -38,8 +38,8 @@ export default function Home(){
     }, [])
 
     return(
-        <div>
-            <Link to="/createdespesa">criar despesa</Link>
+        <div className="home">
+            <Link className="btn btn-primary" to="/createdespesa">criar despesa</Link>
             <CategoriaFilter setCategoria = {setCategoria} categories = {categories}/>
             <TotalDespesas despesas = {despesas} categoria = {categoria} categories = {categories} />
             <DespesasList despesas = {despesas} categoria = {categoria} categories = {categories} deleteDespesa = {deleteDespesa} />

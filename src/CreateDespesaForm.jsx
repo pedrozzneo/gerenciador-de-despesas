@@ -31,7 +31,7 @@ export default function CreateDespesaForm(){
     }
 
     return(
-        <form onSubmit = {(e) => e.preventDefault()}>
+        <form className="form" onSubmit = {(e) => e.preventDefault()}>
             <label>
                 descricao: 
                 <input onChange={(e) => setdespesaInputDescricao(e.target.value)}></input>
@@ -53,8 +53,8 @@ export default function CreateDespesaForm(){
                 </select>
             </label>
 
-            <button onClick={() => createDespesa()}> incluir </button>
-            <Link to="/">voltar ao início</Link>
+            <button className="btn btn-primary" onClick={() => createDespesa()}> incluir </button>
+            <Link className="btn btn-secondary" to="/">voltar ao início</Link>
         </form>
     )
 }

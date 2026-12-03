@@ -4,6 +4,6 @@ export default function TotalDespesas(props){
     }
 
     return(
-        <label>total despesas: {getTotalDespesa()}</label>
+        <label className="total">total despesas: <span className="total-valor">{getTotalDespesa()}</span></label>
     )
 }

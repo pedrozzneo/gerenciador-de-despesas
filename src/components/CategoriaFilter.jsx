@@ -1,6 +1,6 @@
 export default function CategoriaFilter(props){
     return(
-        <div>
+        <div className="filter">
             <label>
                 filtrar categoria
                 <select onChange={(e) => props.setCategoria(e.target.value)}>

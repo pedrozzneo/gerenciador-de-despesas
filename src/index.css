@@ -1,0 +1,297 @@
+:root{
+    --bg: #f3f5f4;
+    --surface: #ffffff;
+    --text: #1d2b27;
+    --muted: #5d6d67;
+    --border: #d9e0dd;
+    --primary: #12654f;
+    --primary-dark: #0c4a3a;
+    --primary-soft: #e2f0eb;
+    --danger: #b3302a;
+    --danger-soft: #fbe9e8;
+}
+
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+h1{
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+input, select, button{
+    font: inherit;
+    color: inherit;
+}
+
+input, select{
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible{
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* botões e links */
+.btn{
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.btn::first-letter{
+    text-transform: uppercase;
+}
+
+.btn-primary{
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover{
+    background: var(--primary-dark);
+}
+
+.btn-secondary{
+    color: var(--primary);
+}
+
+.btn-secondary:hover{
+    background: var(--primary-soft);
+}
+
+.btn-danger{
+    color: var(--danger);
+}
+
+.btn-danger:hover{
+    background: var(--danger-soft);
+}
+
+/* tela inicial */
+.home{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "total create"
+        "filter filter"
+        "list list";
+    align-items: center;
+    gap: 24px 16px;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.home > .btn{
+    grid-area: create;
+}
+
+.total{
+    grid-area: total;
+    color: var(--muted);
+}
+
+.total::first-letter{
+    text-transform: uppercase;
+}
+
+.total-valor{
+    display: block;
+    color: var(--text);
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.filter{
+    grid-area: filter;
+    max-width: 280px;
+}
+
+.filter label, .form label{
+    display: block;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.filter label::first-letter, .form label::first-letter{
+    text-transform: uppercase;
+}
+
+.filter select, .form input, .form select{
+    color: var(--text);
+    font-size: 1rem;
+}
+
+/* lista de despesas */
+.despesas{
+    grid-area: list;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.despesas:empty{
+    display: none;
+}
+
+.despesa{
+    display: grid;
+    grid-template-columns: auto auto 1fr auto auto auto;
+    grid-template-areas:
+        "descricao descricao descricao valor view delete"
+        "categoria data id valor view delete";
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    gap: 0 12px;
+    padding: 16px 20px;
+}
+
+.despesa + .despesa{
+    border-top: 1px solid var(--border);
+}
+
+.despesa br, .despesa h1:empty{
+    display: none;
+}
+
+.despesa .btn-secondary{
+    grid-area: view;
+}
+
+.despesa .btn-danger{
+    grid-area: delete;
+}
+
+.despesa-id{
+    grid-area: id;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.despesa-id::before{
+    content: "#";
+}
+
+.despesa-data{
+    grid-area: data;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.despesa-descricao{
+    grid-area: descricao;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.despesa-valor{
+    grid-area: valor;
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.despesa-categoria{
+    grid-area: categoria;
+    justify-self: start;
+    padding: 2px 10px;
+    background: var(--primary-soft);
+    border-radius: 999px;
+    color: var(--primary-dark);
+    font-size: 0.8rem;
+}
+
+/* telas de inserir e visualizar */
+.form, .view{
+    display: grid;
+    gap: 18px;
+    max-width: 440px;
+    margin: 40px auto;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.view .despesa{
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+        "descricao descricao id"
+        "valor valor valor"
+        "categoria data data";
+    grid-template-rows: auto;
+    gap: 12px;
+    padding: 0;
+}
+
+.view .despesa-descricao{
+    font-size: 1.25rem;
+}
+
+.view .despesa-valor{
+    font-size: 2.5rem;
+    line-height: 1.2;
+}
+
+@media (max-width: 600px){
+    .home{
+        padding: 24px 16px;
+    }
+
+    .filter{
+        max-width: none;
+    }
+
+    .despesas .despesa{
+        grid-template-columns: auto auto 1fr auto;
+        grid-template-areas:
+            "descricao descricao descricao valor"
+            "categoria data id id"
+            "view view delete delete";
+        grid-template-rows: auto;
+        padding: 16px;
+    }
+
+    .despesas .btn-secondary{
+        justify-self: start;
+        margin-left: -14px;
+    }
+
+    .despesas .btn-danger{
+        justify-self: end;
+        margin-right: -14px;
+    }
+
+    .form, .view{
+        margin: 16px;
+    }
+}

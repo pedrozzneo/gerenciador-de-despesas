@@ -15,20 +15,20 @@ export default function ViewSpecificDespesa(){
     useEffect(() =>{}, [despesa])
 
     return(
-        <div>
+        <div className="view">
             {despesa 
                 ?
-                    <div>
-                        <h1> {despesa.id}</h1>
-                        <h1>{despesa.data}</h1>
-                        <h1>{despesa.descricao}</h1>
-                        <h1>{despesa.valor}</h1>
-                        <h1>{despesa.categoria}</h1> 
+                    <div className="despesa">
+                        <h1 className="despesa-id"> {despesa.id}</h1>
+                        <h1 className="despesa-data">{despesa.data}</h1>
+                        <h1 className="despesa-descricao">{despesa.descricao}</h1>
+                        <h1 className="despesa-valor">{despesa.valor}</h1>
+                        <h1 className="despesa-categoria">{despesa.categoria}</h1> 
                     </div>
                 : 
                     console.log("nothing")
             }
-            <Link to="/">voltar ao início</Link>
+            <Link className="btn btn-secondary" to="/">voltar ao início</Link>
         </div>
     )
 }
