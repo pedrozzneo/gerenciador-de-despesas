@@ -3,6 +3,7 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router-dom";
 import DespesasList from "./components/DespesasList";
 import CategoriaFilter from "./components/CategoriaFilter";
+import TotalDespesas from "./components/TotalDespesas";
 
 export default function Home(){
     const [despesas, setDespesas] = useState([]);
@@ -19,10 +20,6 @@ export default function Home(){
         axios.delete(`https://6b116a761d9340df4e96de2d.mockapi.io/despesa/${id}`)
             .then(setDespesas(prev => prev.filter(despesa => despesa.id != id)))
             .catch(err => console.log("error deleting " + err))
-    }
-
-    function getTotalDespesa(){
-       return despesas? despesas.reduce((acc, despesa) => acc + Number(despesa.valor), 0) : 0
     }
     
     // forçar re-render para fazer novamente a filtragem por categoria atualizado
@@ -41,7 +38,7 @@ export default function Home(){
         <div>
             <Link to="/createdespesa">criar despesa</Link>
             <CategoriaFilter setCategoria = {setCategoria} categories = {categories}/>
-            <label>total despesas: {getTotalDespesa()}</label>
+            <TotalDespesas despesas = {despesas} categoria = {categoria} categories = {categories} />
             <DespesasList despesas = {despesas} categoria = {categoria} categories = {categories} deleteDespesa = {deleteDespesa} />
         </div>
     )
