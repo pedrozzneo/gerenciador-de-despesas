@@ -17,9 +17,12 @@ export default function Home(){
     }
 
     function deleteDespesa(id){
-        axios.delete(`https://6b116a761d9340df4e96de2d.mockapi.io/despesa/${id}`)
-            .then(setDespesas(prev => prev.filter(despesa => despesa.id != id)))
-            .catch(err => console.log("error deleting " + err))
+        const confirm = window.confirm("Quer mesmo apagar esta despesa?");
+        if(confirm){
+            axios.delete(`https://6b116a761d9340df4e96de2d.mockapi.io/despesa/${id}`)
+                .then(() => setDespesas(prev => prev.filter(despesa => despesa.id != id)))
+                .catch(err => console.log("error deleting " + err))
+        }
     }
     
     // forçar re-render para fazer novamente a filtragem por categoria atualizado
