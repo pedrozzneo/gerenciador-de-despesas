@@ -7,7 +7,7 @@ import TotalDespesas from "./components/TotalDespesas";
 
 export default function Home(){
     const [despesas, setDespesas] = useState([]);
-    const categories = ['Tudo','Alimentação', 'Transporte'];
+    const categories = ['Todas', 'Alimentação', 'Transporte', 'Aluguel', 'Vestuário', 'Diversos'];
     const [categoria, setCategoria] = useState(categories[0])
 
     function getDespesa(){

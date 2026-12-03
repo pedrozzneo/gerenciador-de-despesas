@@ -7,7 +7,7 @@ export default function CreateDespesaForm(){
     const [despesaInputDescricao, setdespesaInputDescricao] = useState("");
     const [despesaInputData, setdespesaInputData] = useState("");
     const [despesaInputValor, setdespesaInputValor] = useState(0);
-    const categories = ["Alimentação", "Transporte", "outro"];
+    const categories = ["Alimentação", "Transporte", "Aluguel", "Vestuário", "Diversos"];
     const [despesaInputCategoria, setdespesaInputCategoria] = useState("Alimentação");
 
     const navigate = useNavigate();
