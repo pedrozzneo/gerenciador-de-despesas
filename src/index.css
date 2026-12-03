@@ -295,3 +295,108 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         margin: 16px;
     }
 }
+
+/* bar do professor */
+.bar{
+    position: relative;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 350px;
+    height: 260px;
+}
+
+.bar button{
+    position: absolute;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.bar button:disabled{
+    cursor: default;
+}
+
+.bar svg{
+    display: block;
+}
+
+.bar-professor{
+    position: absolute;
+    left: 195px;
+    top: 16px;
+    width: 150px;
+    border-radius: 8px;
+}
+
+.bar-garrafa{
+    left: 18px;
+    top: 136px;
+    transition: transform 0.5s;
+}
+
+.bar-copo{
+    left: 102px;
+    top: 210px;
+    transition: transform 0.7s;
+}
+
+.bar-whisky{
+    transform: scaleY(0);
+    transform-box: fill-box;
+    transform-origin: bottom;
+}
+
+.bar-jato{
+    position: absolute;
+    left: 123px;
+    top: 195px;
+    width: 4px;
+    height: 60px;
+    background: #c8741a;
+    opacity: 0;
+}
+
+/* a garrafa vira em cima do copo */
+.bar.enchendo .bar-garrafa{
+    transform: translate(27px, -24px) rotate(110deg);
+}
+
+.bar.enchendo .bar-jato{
+    animation: jato 1s 0.5s;
+}
+
+.bar.enchendo .bar-whisky{
+    transform: scaleY(1);
+    transition: transform 1s linear 0.5s;
+}
+
+.bar.cheio .bar-whisky{
+    transform: scaleY(1);
+}
+
+/* o copo vai até a boca do professor */
+.bar.bebendo .bar-copo{
+    transform: translate(133px, -105px) rotate(70deg);
+}
+
+.bar.bebendo .bar-whisky{
+    transform: scaleY(0);
+    transition: transform 1.2s linear 0.8s;
+}
+
+.bar.bebendo .bar-professor{
+    animation: glub 0.3s 0.8s 5;
+}
+
+.bar.cheio .bar-copo:hover, .bar.vazio .bar-garrafa:hover{
+    transform: scale(1.08);
+}
+
+@keyframes jato{
+    0%, 100%{ opacity: 1; }
+}
+
+@keyframes glub{
+    50%{ transform: rotate(-2deg) translateY(-3px); }
+}

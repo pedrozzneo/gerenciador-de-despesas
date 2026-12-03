@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import DespesasList from "./components/DespesasList";
 import CategoriaFilter from "./components/CategoriaFilter";
 import TotalDespesas from "./components/TotalDespesas";
+import JackDaniels from "./components/JackDaniels";
 
 export default function Home(){
     const [despesas, setDespesas] = useState([]);
@@ -43,6 +44,7 @@ export default function Home(){
             <CategoriaFilter setCategoria = {setCategoria} categories = {categories}/>
             <TotalDespesas despesas = {despesas} categoria = {categoria} categories = {categories} />
             <DespesasList despesas = {despesas} categoria = {categoria} categories = {categories} deleteDespesa = {deleteDespesa} />
+            <JackDaniels/>
         </div>
     )
 }
