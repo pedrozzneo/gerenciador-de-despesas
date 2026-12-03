@@ -10,7 +10,7 @@ export default function ViewSpecificDespesa(){
         axios.get(`https://6b116a761d9340df4e96de2d.mockapi.io/despesa/${params.id}`)
         .then(despesa => {setDespesa(despesa.data)})
         .catch(err => console.log(err))
-    }, [])
+    }, [params.id])
 
     useEffect(() =>{}, [despesa])
 
