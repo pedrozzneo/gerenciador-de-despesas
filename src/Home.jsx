@@ -21,20 +21,17 @@ export default function Home(){
     }, [])
 
     useEffect(() => {
-        console.log(despesa)
+        axios.post('https://6b116a761d9340df4e96de2d.mockapi.io/despesa', despesa)
+            .catch(err => console.log(err))
     }, [despesa])
-
-    function createDespesa(){
+    
+    async function createDespesa(){
         setDespesa({
             "data" : despesaInputData,
             "descricao" : despesaInputDescricao,
             "valor" : despesaInputValor,
             "categoria" : despesaInputCategoria,
         })
-
-        axios.post('https://6b116a761d9340df4e96de2d.mockapi.io/despesa', despesa)
-            .then(res => console.log(res))
-            .catch(err => console.log(err))
     }
 
     return(
