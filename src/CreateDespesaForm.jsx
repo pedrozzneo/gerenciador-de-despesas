@@ -1,8 +1,8 @@
 import axios from "axios";
 import { useEffect, useState } from "react"
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
-export default function CreateDespesa(){
+export default function CreateDespesaForm(){
     const [despesa, setDespesa] = useState(null)
     const [despesaInputDescricao, setdespesaInputDescricao] = useState("");
     const [despesaInputData, setdespesaInputData] = useState("");
@@ -10,12 +10,14 @@ export default function CreateDespesa(){
     const categories = ["Alimentação", "Transporte", "outro"];
     const [despesaInputCategoria, setdespesaInputCategoria] = useState("Alimentação");
 
+    const navigate = useNavigate();
+    
     useEffect(() => {
         if(!despesa){
             return;
         }
-        console.log(despesa.categoria)
         axios.post('https://6b116a761d9340df4e96de2d.mockapi.io/despesa', despesa)
+        .then(() => navigate("/"))
         .catch(err => console.log(err))
     }, [despesa])
     
@@ -29,7 +31,7 @@ export default function CreateDespesa(){
     }
 
     return(
-        <div>
+        <form onSubmit = {(e) => e.preventDefault()}>
             <label>
                 descricao: 
                 <input onChange={(e) => setdespesaInputDescricao(e.target.value)}></input>
@@ -51,7 +53,7 @@ export default function CreateDespesa(){
                 </select>
             </label>
 
-            <Link onClick={() => createDespesa()} to="/"> incluir </Link>
-        </div>
+            <button onClick={() => createDespesa()}> incluir </button>
+        </form>
     )
 }
