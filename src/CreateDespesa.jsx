@@ -3,15 +3,20 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router-dom";
 
 export default function CreateDespesa(){
-    const [despesa, setDespesa] = useState({})
+    const [despesa, setDespesa] = useState(null)
     const [despesaInputDescricao, setdespesaInputDescricao] = useState("");
     const [despesaInputData, setdespesaInputData] = useState("");
     const [despesaInputValor, setdespesaInputValor] = useState(0);
-    const [despesaInputCategoria, setdespesaInputCategoria] = useState("");
+    const categories = ["Alimentação", "Transporte", "outro"];
+    const [despesaInputCategoria, setdespesaInputCategoria] = useState("Alimentação");
 
     useEffect(() => {
+        if(!despesa){
+            return;
+        }
+        console.log(despesa.categoria)
         axios.post('https://6b116a761d9340df4e96de2d.mockapi.io/despesa', despesa)
-            .catch(err => console.log(err))
+        .catch(err => console.log(err))
     }, [despesa])
     
     async function createDespesa(){
@@ -39,7 +44,11 @@ export default function CreateDespesa(){
             </label>
             <label>
                 categoria: 
-                <input onChange={(e) => setdespesaInputCategoria(e.target.value)}></input>
+                <select onChange={(e) => setdespesaInputCategoria(e.target.value)}>
+                    {categories.map(category => {
+                        return <option value={category}>{category}</option>
+                    })}
+                </select>
             </label>
 
             <Link onClick={() => createDespesa()} to="/"> incluir </Link>
