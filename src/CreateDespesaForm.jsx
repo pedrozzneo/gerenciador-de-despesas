@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react"
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function CreateDespesaForm(){
     const [despesa, setDespesa] = useState(null)
@@ -54,6 +54,7 @@ export default function CreateDespesaForm(){
             </label>
 
             <button onClick={() => createDespesa()}> incluir </button>
+            <Link to="/">voltar ao início</Link>
         </form>
     )
 }
