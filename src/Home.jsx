@@ -1,40 +1,39 @@
+import { useState } from "react"
+
 export default function Home(){
-    //data, descricao,valor, categoria
-    const despesas = [
-        {
-            "id" : 1,
-            "data" : "03/12/2026",
-            "descricao" : "compras do mes kkkk",
-            "valor" : 1000,
-            "categoria" : "alimentação"
-        },
-        {
-            "id" : 2,
-            "data" : "02/12/2026",
-            "descricao" : "gasosa pro corsinha",
-            "valor" : 200,
-            "categoria" : "transporte"
-        },
-        {
-            "id" : 3,
-            "data" : "01/12/2026",
-            "descricao" : "tem q pagar as contas",
-            "valor" : 800,
-            "categoria" : "aluguel"
-        }
-    ]
+    const [despesas, setDespesas] = useState([]);
+
+    async function getDespesa(){
+        fetch("https://6b116a761d9340df4e96de2d.mockapi.io/despesa")
+            .then(res => {
+                if(!res.ok){
+                    throw new Error("error")
+                }
+                return res.json()
+            })
+            .then(data => {
+                setDespesas(data)
+                console.log(despesas)
+            })
+            .catch(error => {
+                console.log(error)
+            })
+    }
     
     return(
-        <div id="despesas">
-            {despesas.map(despesa => {
-                return <div id="despesa"> 
-                            <h1>{despesa.data}</h1>
-                            <h1>{despesa.descricao}</h1>
-                            <h1>{despesa.valor}</h1>
-                            <h1>{despesa.categoria}</h1>
-                            <br></br>
-                        </div>
-            })}
+        <div>
+            <div id="despesas">
+                {despesas.map(despesa => {
+                    return <div id="despesa" key={despesa.id}> 
+                                <h1>{despesa.data}</h1>
+                                <h1>{despesa.descricao}</h1>
+                                <h1>{despesa.valor}</h1>
+                                <h1>{despesa.categoria}</h1>
+                                <br></br>
+                            </div>
+                })}
+            </div>
+            <button onClick={getDespesa}>clickme</button>
         </div>
     )
 }
