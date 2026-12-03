@@ -46,7 +46,7 @@ export default function CreateDespesa(){
                 categoria: 
                 <select onChange={(e) => setdespesaInputCategoria(e.target.value)}>
                     {categories.map(category => {
-                        return <option value={category}>{category}</option>
+                        return <option value={category} key={category}>{category}</option>
                     })}
                 </select>
             </label>
